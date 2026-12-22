@@ -1,0 +1,42 @@
+[project]
+name = "lethe"
+version = "0.1.0"
+description = "Predict, then measure: hands-on LLM inference labs on one GPU."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    # PyPI wheels: MPS on macOS, CUDA on Linux. For the RTX 5090 (Blackwell,
+    # compute capability 12.0) the CUDA build must support sm_120; check with
+    # `uv run python -m lethe.env` on the rented machine.
+    "torch>=2.9",
+    "transformers>=4.56",   # tokenizer, config and the reference model only
+    "huggingface-hub>=0.34",
+    "safetensors>=0.5",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lethe"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

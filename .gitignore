@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Run outputs (keep the folder, not the data)
+results/*
+!results/.gitkeep
+*.prof
+*.nsys-rep
+*.ncu-rep
+
+# Model weights and caches
+*.safetensors
+*.bin
+*.gguf
+hf_cache/
+.cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Notebooks
+.ipynb_checkpoints/
