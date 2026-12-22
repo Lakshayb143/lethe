@@ -13,6 +13,12 @@ Lethe is the river of forgetting in Greek myth. Felt right for a project about t
 
 The engine in [lethe/engine](lethe/engine/) is the part I'm writing by hand. The rest is helpers for logging, timing and plots.
 
+## Status
+
+Haven't started the engine yet. I'm writing it myself, one piece at a time, as each lab needs it.
+
+Next up is lab 1: work out the predictions for Qwen3-1.7B on paper, then write the KV cache and a Qwen3 forward pass that can run a prefill on my Mac.
+
 ## Run
 
 ```bash
